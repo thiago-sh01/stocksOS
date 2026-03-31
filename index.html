@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockOS — CRUD de Produtos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">📦</div>
+      <div class="logo-text">Stock<span>OS</span></div>
+    </div>
+    <div class="header-right">
+      <div class="header-stats">
+        <div class="stat">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">Produtos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="stat-estoque">0</div>
+          <div class="stat-label">Em Estoque</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="stat-baixo">0</div>
+          <div class="stat-label">Estoque Baixo</div>
+        </div>
+      </div>
+      <button class="btn-clear-all" onclick="abrirDialogLimpar()">🗑 Limpar Tudo</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="panel">
+      <div class="panel-title">Gerenciar Produto</div>
+
+      <div id="mode-badge" class="mode-badge mode-create">
+        <span class="dot"></span>
+        <span id="mode-text">Novo Produto</span>
+      </div>
+
+      <div class="form-group">
+        <label>Nome do Produto</label>
+        <input type="text" id="f-nome" placeholder="Ex: Notebook Dell i7">
+      </div>
+
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="f-cat">
+          <option value="">Selecione...</option>
+          <option value="eletronicos">Eletrônicos</option>
+          <option value="alimenticio">Alimentício</option>
+          <option value="vestuario">Vestuário</option>
+          <option value="limpeza">Limpeza</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Preço (R$)</label>
+        <input type="number" id="f-preco" placeholder="0,00" step="0.01" min="0">
+      </div>
+
+      <div class="form-group">
+        <label>Quantidade em Estoque</label>
+        <input type="number" id="f-qtd" placeholder="0" min="0">
+      </div>
+
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea id="f-desc" placeholder="Detalhes do produto..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-salvar" onclick="salvar()">➕ Adicionar</button>
+        <button class="btn btn-secondary" id="btn-cancelar" onclick="cancelarEdicao()" style="display:none">✕ Cancelar</button>
+      </div>
+
+      <div class="storage-indicator">
+        <div class="storage-dot"></div>
+        <span id="storage-info">localStorage · 0 registros</span>
+      </div>
+    </div>
+
+    <div class="table-panel">
+      <div class="table-header">
+        <div class="panel-title">Produtos Cadastrados</div>
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" placeholder="Buscar produto..." oninput="buscar(this.value)">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Categoria</th>
+              <th>Preço</th>
+              <th>Estoque</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-body"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">📭</div>
+          <div class="empty-text">Nenhum produto encontrado</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="dialog">
+      <div class="dialog-icon" id="dialog-icon">🗑️</div>
+      <div class="dialog-title" id="dialog-title">Excluir Produto?</div>
+      <div class="dialog-text" id="dialog-text">Tem certeza?</div>
+      <div class="dialog-btns">
+        <button class="btn btn-secondary" onclick="fecharDialog()">Cancelar</button>
+        <button class="btn btn-danger" id="dialog-confirm-btn" onclick="confirmarAcao()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
